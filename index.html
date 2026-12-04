@@ -59,17 +59,19 @@
 <div class="field"><label for="destination">CEP de destino</label><input id="destination" inputmode="numeric" maxlength="9" placeholder="00000-000"></div>
 <div class="field"><label for="cargo">Tipo de carga</label><select id="cargo"><option value="carga batida">Carga batida</option><option value="carga diversa">Carga diversa</option></select></div>
 <div class="field"><label for="weight">Peso líquido da mercadoria (kg)</label><input id="weight" type="number" min="0.01" step="0.01" placeholder="Ex.: 42"></div>
+<div class="field"><label for="valorNF">Valor da nota fiscal / mercadoria (R$)</label><input id="valorNF" type="number" min="0.01" step="0.01" placeholder="Ex.: 2500,00"></div>
+<div class="field"><label for="mercadoria">Tipo de mercadoria (SSW)</label><select id="mercadoria"><option value="1">1 · DIVERSOS (padrão)</option></select></div>
 <div class="field"><label for="packages">Quantidade de volumes / unidades</label><input id="packages" type="number" min="1" step="1" value="1"></div>
 <div class="field"><label for="packageType">Embalagem</label><select id="packageType"><option value="auto">Sugerir pela faixa de peso</option><option value="small">Caixa pequena (até 15 kg/un.)</option><option value="large">Caixa grande (até 30 kg/un.)</option><option value="pallet">Palete pequeno (151–500 kg)</option><option value="crate">Caixote grande (501–800 kg)</option></select></div>
 <div class="field full"><label for="description">Descrição da mercadoria</label><textarea id="description" placeholder="Descreva brevemente os produtos e observações da remessa"></textarea></div>
 </div>
 <div class="sectiontitle">Prévia de embalagem e peso</div>
 <div class="resultbox" id="calc"><div class="muted">Informe o peso para calcular a sugestão de embalagem.</div></div>
-<div class="sectiontitle">Transportadoras para consulta</div>
-<div class="carrier"><div class="carrierlogo">CS</div><div class="carrierinfo"><strong>Camilo dos Santos</strong><small>API aguardando documentação e homologação</small></div><span class="pill gray">Não consulta</span></div>
-<div class="carrier"><div class="carrierlogo">UT</div><div class="carrierinfo"><strong>União Transportes</strong><small>API aguardando documentação e homologação</small></div><span class="pill gray">Não consulta</span></div>
-<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px"><button class="btn secondary" onclick="showPage('dashboard')">Cancelar</button><button class="btn primary" id="saveQuote">Salvar pré-cotação</button></div>
-<p class="footerhint">Esta etapa registra os dados e o cálculo logístico. Não gera preço nem prazo sem resposta válida da transportadora.</p>
+<div class="sectiontitle">Consulta de frete</div>
+<div class="carrier"><div class="carrierlogo">UT</div><div class="carrierinfo"><strong>União Transportes</strong><small>Consulta real pela API SSW · requer CNPJ pagador configurado pelo administrador</small></div><span class="pill">Conexão em configuração</span></div>
+<div id="uniaoResult" class="resultbox"><div class="muted">Preencha os dados e consulte a União para obter preço, prazo e composição do frete.</div></div>
+<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn secondary" id="loadMercadorias" type="button">Atualizar tipos de mercadoria</button><button class="btn secondary" onclick="showPage('dashboard')">Cancelar</button><button class="btn primary" id="consultUniao" type="button">Consultar União</button><button class="btn success" id="saveQuote">Salvar pré-cotação</button></div>
+<p class="footerhint">A consulta envia o peso bruto calculado, CEPs, valor da nota, quantidade de volumes e código de mercadoria. A senha da SSW permanece no servidor.</p>
 </div>
 </section>
 <section class="page" id="history">
@@ -107,6 +109,44 @@ function calc(){const w=num('weight'),n=Math.max(1,Math.floor(num('packages'))),
 const gross=w+tare;$('calc').innerHTML=w>0?'<div class="resultline"><span>Embalagem sugerida</span><b>'+type+'</b></div><div class="resultline"><span>Quantidade calculada</span><b>'+units+'</b></div><div class="resultline"><span>Dimensões por unidade</span><b>'+dim+'</b></div><div class="resultline"><span>Tara total</span><b>'+tare.toFixed(2)+' kg</b></div><div class="resultline"><span>Peso bruto estimado</span><b>'+gross.toFixed(2)+' kg</b></div><div class="resultline"><span>Cubagem conhecida</span><b>'+(volume===null?'A confirmar':volume===0?'—':(volume*units).toFixed(4)+' m³')+'</b></div>'+(warning?'<p class="footerhint">⚠ '+warning+'</p>':''):'<div class="muted">Informe o peso para calcular a sugestão de embalagem.</div>';return {w,n,type,tare,gross,dim,volume,units,warning}}
 ['weight','packages','packageType'].forEach(id=>$(id).addEventListener('input',calc));
 $('saveQuote').addEventListener('click',()=>{const client=$('client').value.trim(),origin=$('origin').value.trim(),destination=$('destination').value.trim(),w=num('weight');if(!client||!origin||!destination||!w){toast('Preencha cliente, CEPs e peso para salvar.');return}const c=calc();if(w>800){toast('Carga acima de 800 kg: encaminhe para análise manual.');return}const item={id:'BE-'+Date.now().toString().slice(-8),client,origin,destination,cargo:$('cargo').value,...c,date:new Date().toLocaleString('pt-BR')};records.unshift(item);localStorage.setItem('be_tms_quotes',JSON.stringify(records));toast('Pré-cotação salva com sucesso.');$('client').value='';$('doc').value='';$('origin').value='';$('destination').value='';$('weight').value='';$('description').value='';calc();showPage('history')});
+
+async function consultarUniao(){
+ const client=$('client').value.trim(), origin=$('origin').value, destination=$('destination').value;
+ const c=calc(), valorNF=Number($('valorNF').value), mercadoria=Number($('mercadoria').value);
+ if(!client||!origin||!destination||!c.w||!valorNF){toast('Preencha cliente, CEPs, peso e valor da nota fiscal.');return}
+ if(c.w>800){toast('Carga acima de 800 kg: exige regra operacional antes da cotação.');return}
+ const btn=$('consultUniao');btn.disabled=true;btn.textContent='Consultando...';
+ $('uniaoResult').innerHTML='<div class="muted">Consultando a tabela associada ao usuário na SSW...</div>';
+ try{
+  const response=await fetch('/api/uniao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'quote',cepOrigem:origin,cepDestino:destination,valorNF,peso:c.gross,quantidade:c.units,mercadoria,cnpjDestinatario:$('doc').value})});
+  const data=await response.json();
+  if(!response.ok||!data.ok){$('uniaoResult').innerHTML='<b>Não foi possível cotar</b><p class="footerhint">'+esc(data.error||data.result?.mensagem||'Falha na consulta')+'</p>';return}
+  const r=data.result;window.uniaoLastResult=r;
+  const money=v=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const fields=[['Frete peso','fretePeso'],['Frete valor','freteValor'],['Despacho','despacho'],['CAT','cat'],['ITR','itr'],['GRIS','gris'],['Pedágio','pedagio'],['Impostos','impostos'],['Coleta','coleta'],['Entrega','entrega'],['TRT','trt'],['TAR','tar'],['POS','pos'],['Outros','outros']];
+  $('uniaoResult').innerHTML=(data.warning?'<div class="notice"><strong>Alerta da transportadora</strong>'+esc(r.mensagem||'Cotação calculada com ressalva.')+'</div>':'<div class="pill green">Cotação calculada pela SSW</div>')+
+   '<div class="resultline"><span><b>Frete total</b></span><b style="font-size:22px;color:#087849">'+money(r.totalFrete)+'</b></div>'+
+   '<div class="resultline"><span>Prazo</span><b>'+esc(r.prazo)+' dias corridos · '+esc(r.diasUteis??'—')+' úteis</b></div>'+
+   '<div class="resultline"><span>Previsão de entrega</span><b>'+esc(r.dataPrevisao||'Não informada')+'</b></div>'+
+   '<div class="resultline"><span>Peso de cálculo</span><b>'+esc(r.pesoCalculo??'—')+' kg</b></div>'+
+   '<div class="resultline"><span>Tabela utilizada</span><b>'+esc(r.tabCalculo||'Não informada')+'</b></div>'+
+   '<div class="sectiontitle">Composição do frete</div>'+fields.filter(([label,key])=>Number(r[key]||0)!==0).map(([label,key])=>'<div class="resultline"><span>'+label+'</span><b>'+money(r[key])+'</b></div>').join('');
+ }catch(e){$('uniaoResult').innerHTML='<b>Erro de comunicação</b><p class="footerhint">Não foi possível acessar o serviço. Tente novamente.</p>'}
+ finally{btn.disabled=false;btn.textContent='Consultar União'}
+}
+async function carregarMercadorias(){
+ const btn=$('loadMercadorias');btn.disabled=true;btn.textContent='Carregando...';
+ try{
+  const response=await fetch('/api/uniao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'mercadorias'})});
+  const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'Falha');
+  if(data.mercadorias?.length){$('mercadoria').innerHTML=data.mercadorias.map(m=>'<option value="'+Number(m.codigo)+'">'+Number(m.codigo)+' · '+esc(m.descricao)+'</option>').join('');toast('Tipos de mercadoria atualizados.')}
+  else toast('A SSW não retornou tipos de mercadoria.');
+ }catch(e){toast('Não foi possível carregar os tipos. Verifique o CNPJ pagador.')}
+ finally{btn.disabled=false;btn.textContent='Atualizar tipos de mercadoria'}
+}
+$('consultUniao').addEventListener('click',consultarUniao);
+$('loadMercadorias').addEventListener('click',carregarMercadorias);
+
 function renderHistory(){$('historyBody').innerHTML=records.length?records.map(r=>'<tr><td><b>'+r.id+'</b></td><td>'+esc(r.client)+'</td><td>'+esc(r.origin)+' → '+esc(r.destination)+'</td><td>'+r.gross.toFixed(2)+' kg</td><td>'+esc(r.type)+'</td><td><span class="pill">Pré-cotação</span></td><td>'+esc(r.date)+'</td></tr>').join(''):'<tr><td colspan="7" class="empty">Nenhum registro.</td></tr>'}
 function renderDashboard(){$('statQuotes').textContent=records.length;$('recent').innerHTML=records.length?'<div class="activity">'+records.slice(0,5).map(r=>'<div class="activityrow"><div><strong>'+esc(r.client)+' · '+esc(r.id)+'</strong><small>'+esc(r.origin)+' → '+esc(r.destination)+'</small></div><b>'+r.gross.toFixed(2)+' kg</b></div>').join('')+'</div>':'<div class="empty">Nenhuma cotação registrada ainda.</div>'}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
