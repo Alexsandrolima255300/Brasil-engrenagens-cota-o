@@ -6,7 +6,7 @@ const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({
 }[c]));
 
 function tag(xml, name) {
-  const re = new RegExp("<(?:[\\w.-]+:)?"+name+"\\b[^>]*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?"+name+"\\s*>", "i");
+  const re = new RegExp("<(?:[\w.-]+:)?"+name+"\b[^>]*>([\s\S]*?)<\/(?:[\w.-]+:)?"+name+"\s*>", "i");
   const m = String(xml || "").match(re);
   return m ? decodeXml(m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").trim()) : "";
 }
@@ -30,7 +30,7 @@ function config() {
     dominio: process.env.UNIAO_SSW_DOMINIO,
     login: process.env.UNIAO_SSW_LOGIN,
     senha: process.env.UNIAO_SSW_SENHA,
-    cnpjPagador: process.env.UNIAO_SSW_CNPJ_PAGADOR.replace(/\\D/g,"")
+    cnpjPagador: process.env.UNIAO_SSW_CNPJ_PAGADOR.replace(/\D/g,"")
   }};
 }
 async function soapCall(operation, params) {
@@ -44,8 +44,8 @@ async function soapCall(operation, params) {
   if (!wsdlRes.ok) throw new Error("Não foi possível carregar o contrato WSDL da SSW.");
   const wsdl = await wsdlRes.text();
   const ns = (wsdl.match(/targetNamespace=["']([^"']+)["']/i) || [])[1];
-  const endpoint = (wsdl.match(/<(?:\\w+:)?address\\b[^>]*location=["']([^"']+)["']/i) || [])[1];
-  const actionRe = new RegExp("<(?:[\\w.-]+:)?operation\\s+name=[\"']"+operation+"[\"'][^>]*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?operation\\s*>","i");
+  const endpoint = (wsdl.match(/<(?:\w+:)?address\b[^>]*location=["']([^"']+)["']/i) || [])[1];
+  const actionRe = new RegExp("<(?:[\w.-]+:)?operation\s+name=[\"']"+operation+"[\"'][^>]*>([\s\S]*?)<\/(?:[\w.-]+:)?operation\s*>","i");
   const opBlock = wsdl.match(actionRe);
   const action = opBlock && ((opBlock[1].match(/soap(?:12)?:operation[^>]*soapAction=["']([^"']*)["']/i) || [])[1]);
   if (!ns || !endpoint) throw new Error("Contrato WSDL da SSW sem namespace ou endereço SOAP reconhecível.");
@@ -67,8 +67,8 @@ async function soapCall(operation, params) {
   if (!returned) throw new Error("Resposta SOAP sem conteúdo de retorno reconhecível.");
   return returned;
 }
-function digits(v) { return String(v ?? "").replace(/\\D/g,""); }
-function validCep(v) { return /^\\d{8}$/.test(digits(v)); }
+function digits(v) { return String(v ?? "").replace(/\D/g,""); }
+function validCep(v) { return /^\d{8}$/.test(digits(v)); }
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control","no-store");
@@ -78,7 +78,7 @@ module.exports = async function handler(req, res) {
     const action = body.action || "quote";
     if (action === "mercadorias") {
       const raw = await soapCall("getMercadoria", {});
-      const matches = [...raw.matchAll(/<mercadoria\\b[^>]*>([\\s\\S]*?)<\\/mercadoria>/gi)];
+      const matches = [...raw.matchAll(/<mercadoria\b[^>]*>([\s\S]*?)<\/mercadoria>/gi)];
       const mercadorias = matches.map((m) => ({ codigo: Number(tag(m[1],"codigo")), descricao: tag(m[1],"descricao") })).filter((m) => Number.isFinite(m.codigo) && m.descricao);
       return res.status(200).json({ ok: true, mercadorias });
     }
@@ -98,7 +98,7 @@ module.exports = async function handler(req, res) {
       entDificil: body.entDificil === true ? "S" : "N",
       destContribuinte: body.destContribuinte === true ? "S" : "N"
     };
-    if (/^\\d{14}$/.test(destinatario)) params.cnpjDestinatario = destinatario;
+    if (/^\d{14}$/.test(destinatario)) params.cnpjDestinatario = destinatario;
     const xml = await soapCall("cotar", params);
     const result = parseInnerXml(xml);
     if (result.erro === undefined) throw new Error("A SSW retornou XML sem código de processamento.");
