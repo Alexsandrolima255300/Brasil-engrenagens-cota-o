@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><meta name="description" content="TMS Brasil Engrenagens — gestão e comparação de fretes.">
+<title>Brasil Engrenagens | TMS</title>
+<style>
+:root{--navy:#101827;--navy2:#17243a;--blue:#2463eb;--yellow:#f5c400;--green:#159b62;--bg:#f3f6fb;--ink:#172033;--muted:#6b7688;--line:#e4e9f1;--white:#fff;--shadow:0 8px 26px #16233b0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.sidebar{background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.brandmark{width:38px;height:38px;background:var(--yellow);color:var(--navy);display:grid;place-items:center;border-radius:10px;font-weight:950;font-size:18px}.brand strong{display:block;font-size:13px;letter-spacing:.04em}.brand small{color:#9caac0;font-size:11px}.navlabel{color:#77869e;font-size:10px;text-transform:uppercase;letter-spacing:.14em;padding:0 12px;margin-bottom:6px}.nav{display:grid;gap:5px}.nav button{background:transparent;border:0;color:#c4cede;text-align:left;padding:11px 12px;border-radius:9px;display:flex;gap:12px;align-items:center;font-weight:550}.nav button:hover,.nav button.active{background:#24344e;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--yellow)}.nav .ico{width:18px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;border-top:1px solid #2b3a50;padding:16px 8px;color:#9aa8bc;font-size:11px}.main{min-width:0}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.crumb{color:var(--muted);font-size:12px}.user{display:flex;align-items:center;gap:10px;font-weight:650}.avatar{width:34px;height:34px;border-radius:50%;background:#e8efff;color:var(--blue);display:grid;place-items:center;font-weight:800}.content{max-width:1440px;margin:auto;padding:30px 34px 60px}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}.eyebrow{color:var(--blue);font-weight:750;font-size:11px;text-transform:uppercase;letter-spacing:.12em}.pagehead h1{font-size:26px;letter-spacing:-.04em;margin:4px 0}.pagehead p{color:var(--muted);margin:0}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;display:inline-flex;align-items:center;gap:8px}.primary{background:var(--blue);color:white}.primary:hover{background:#174fc9}.secondary{background:#edf2fa;color:#26354b}.success{background:var(--green);color:#fff}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:var(--shadow)}.statlabel{color:var(--muted);font-size:12px}.statvalue{font-size:27px;font-weight:800;letter-spacing:-.04em;margin:7px 0 2px}.statnote{color:var(--muted);font-size:11px}.staticon{float:right;width:34px;height:34px;border-radius:10px;background:#edf3ff;color:var(--blue);display:grid;place-items:center;font-size:16px}.cols{grid-template-columns:1.4fr 1fr}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.cardhead h2{font-size:15px;margin:0}.muted{color:var(--muted)}.carrier{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.carrier:last-child{border:0}.carrierlogo{width:38px;height:38px;border-radius:10px;background:#edf2fa;color:var(--navy);font-weight:850;display:grid;place-items:center}.carrierinfo{flex:1}.carrierinfo strong{display:block}.carrierinfo small{color:var(--muted)}.pill{display:inline-flex;padding:4px 8px;border-radius:30px;font-size:10px;font-weight:750;background:#fff4ce;color:#8c6900}.pill.green{background:#e2f6ec;color:#087849}.pill.gray{background:#edf0f5;color:#687386}.notice{padding:14px 16px;border-radius:10px;background:#fff8dd;border:1px solid #f4e4a4;color:#6c5610;margin-bottom:18px}.notice strong{display:block;margin-bottom:3px}.activity{display:grid;gap:13px}.activityrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}.activityrow:last-child{border:0;padding:0}.activityrow strong{display:block;font-size:12px}.activityrow small{color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#38445a}.field input,.field select,.field textarea{width:100%;border:1px solid #dce3ed;background:#fff;border-radius:8px;padding:11px 12px;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2463eb18}.field textarea{min-height:80px;resize:vertical}.sectiontitle{font-size:13px;font-weight:800;margin:22px 0 12px}.resultbox{background:#f5f8fc;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}.resultline{display:flex;justify-content:space-between;gap:10px;padding:5px 0}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:700;background:#fafbfd}td{color:#273247}.empty{text-align:center;padding:36px;color:var(--muted)}.hidden{display:none!important}.footerhint{font-size:11px;color:var(--muted);margin-top:14px}.page{display:none}.page.active{display:block}.steps{display:flex;gap:8px;margin-bottom:20px}.step{background:#e8edf5;color:#6c778a;border-radius:7px;padding:7px 10px;font-size:11px;font-weight:750}.step.on{background:#e8efff;color:var(--blue)}.upload{border:1px dashed #b8c5d8;border-radius:10px;padding:24px;text-align:center;background:#fafcff}.toast{position:fixed;right:22px;bottom:22px;background:#15243a;color:#fff;padding:13px 17px;border-radius:9px;box-shadow:var(--shadow);z-index:5}.mobilemenu{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:4;left:-260px;top:0;bottom:0;width:248px;transition:left .2s}.sidebar.open{left:0}.mobilemenu{display:inline-flex}.topbar{padding:0 18px}.content{padding:22px 18px 45px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr;gap:9px}.card{padding:14px}.statvalue{font-size:22px}.pagehead{display:block}.pagehead .btn{margin-top:14px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.topbar{height:60px}.content{padding:18px 13px 35px}.pagehead h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<div class="brand"><div class="brandmark">BE</div><div><strong>BRASIL ENGRENAGENS</strong><small>GESTÃO DE FRETES · TMS</small></div></div>
+<div><div class="navlabel">Operação</div><nav class="nav">
+<button class="active" data-page="dashboard"><span class="ico">▦</span>Visão geral</button>
+<button data-page="quote"><span class="ico">＋</span>Nova cotação</button>
+<button data-page="history"><span class="ico">◷</span>Histórico</button>
+<button data-page="carriers"><span class="ico">⇄</span>Transportadoras</button>
+</nav></div>
+<div><div class="navlabel">Controle</div><nav class="nav">
+<button data-page="audit"><span class="ico">▤</span>Auditoria de CT-e</button>
+<button data-page="reports"><span class="ico">▥</span>Relatórios</button>
+</nav></div>
+<div class="sidefoot">Primeira versão · Ambiente inicial<br>Integrações de API em preparação</div>
+</aside>
+<main class="main">
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn secondary mobilemenu" id="menuBtn">☰</button><span class="crumb">Brasil Engrenagens / <b id="crumb">Visão geral</b></span></div><div class="user"><div class="avatar">BE</div><span>Operação</span></div></header>
+<div class="content">
+<section class="page active" id="dashboard">
+<div class="pagehead"><div><div class="eyebrow">Central de operações</div><h1>Visão geral</h1><p>Acompanhe cotações, transportadoras e conferência de fretes.</p></div><button class="btn primary" onclick="showPage('quote')">＋ Nova cotação</button></div>
+<div class="notice"><strong>Ambiente em implantação</strong>As APIs de Camilo dos Santos e União Transportes foram cadastradas. As consultas reais serão ativadas após receber e validar a documentação técnica e as credenciais.</div>
+<div class="grid stats">
+<div class="card"><span class="staticon">↗</span><div class="statlabel">Cotações registradas</div><div class="statvalue" id="statQuotes">0</div><div class="statnote">Neste navegador</div></div>
+<div class="card"><span class="staticon">⇄</span><div class="statlabel">Transportadoras</div><div class="statvalue">2</div><div class="statnote">APIs informadas · integração pendente</div></div>
+<div class="card"><span class="staticon">▤</span><div class="statlabel">CT-es analisados</div><div class="statvalue">0</div><div class="statnote">Importação XML será habilitada</div></div>
+<div class="card"><span class="staticon">✓</span><div class="statlabel">Integrações ativas</div><div class="statvalue">0/2</div><div class="statnote">Aguardando homologação</div></div>
+</div>
+<div class="grid cols">
+<div class="card"><div class="cardhead"><h2>Atividade recente</h2><button class="btn secondary" onclick="showPage('history')">Ver histórico</button></div><div id="recent" class="empty">Nenhuma cotação registrada ainda.</div></div>
+<div class="card"><div class="cardhead"><h2>Transportadoras conectadas</h2><span class="pill">Em preparação</span></div>
+<div class="carrier"><div class="carrierlogo">CS</div><div class="carrierinfo"><strong>Camilo dos Santos</strong><small>API informada · aguardando documentação</small></div><span class="pill gray">Pendente</span></div>
+<div class="carrier"><div class="carrierlogo">UT</div><div class="carrierinfo"><strong>União Transportes</strong><small>API informada · aguardando documentação</small></div><span class="pill gray">Pendente</span></div>
+<p class="footerhint">Nenhum valor de frete será exibido como real até a conexão e validação das APIs.</p></div>
+</div>
+</section>
+<section class="page" id="quote">
+<div class="pagehead"><div><div class="eyebrow">Operação · Fretes</div><h1>Nova cotação</h1><p>Informe os dados da remessa e confira o cálculo de embalagem.</p></div></div>
+<div class="steps"><span class="step on">1 · Remessa</span><span class="step">2 · Embalagem</span><span class="step">3 · Comparação</span></div>
+<div class="card">
+<div class="sectiontitle" style="margin-top:0">Dados da operação</div>
+<div class="formgrid">
+<div class="field"><label for="client">Cliente / destinatário</label><input id="client" placeholder="Nome do cliente"></div>
+<div class="field"><label for="doc">CPF / CNPJ (opcional)</label><input id="doc" placeholder="Documento do destinatário"></div>
+<div class="field"><label for="origin">CEP de origem</label><input id="origin" inputmode="numeric" maxlength="9" placeholder="00000-000"></div>
+<div class="field"><label for="destination">CEP de destino</label><input id="destination" inputmode="numeric" maxlength="9" placeholder="00000-000"></div>
+<div class="field"><label for="cargo">Tipo de carga</label><select id="cargo"><option value="carga batida">Carga batida</option><option value="carga diversa">Carga diversa</option></select></div>
+<div class="field"><label for="weight">Peso líquido da mercadoria (kg)</label><input id="weight" type="number" min="0.01" step="0.01" placeholder="Ex.: 42"></div>
+<div class="field"><label for="packages">Quantidade de volumes / unidades</label><input id="packages" type="number" min="1" step="1" value="1"></div>
+<div class="field"><label for="packageType">Embalagem</label><select id="packageType"><option value="auto">Sugerir pela faixa de peso</option><option value="small">Caixa pequena (até 15 kg/un.)</option><option value="large">Caixa grande (até 30 kg/un.)</option><option value="pallet">Palete pequeno (151–500 kg)</option><option value="crate">Caixote grande (501–800 kg)</option></select></div>
+<div class="field full"><label for="description">Descrição da mercadoria</label><textarea id="description" placeholder="Descreva brevemente os produtos e observações da remessa"></textarea></div>
+</div>
+<div class="sectiontitle">Prévia de embalagem e peso</div>
+<div class="resultbox" id="calc"><div class="muted">Informe o peso para calcular a sugestão de embalagem.</div></div>
+<div class="sectiontitle">Transportadoras para consulta</div>
+<div class="carrier"><div class="carrierlogo">CS</div><div class="carrierinfo"><strong>Camilo dos Santos</strong><small>API aguardando documentação e homologação</small></div><span class="pill gray">Não consulta</span></div>
+<div class="carrier"><div class="carrierlogo">UT</div><div class="carrierinfo"><strong>União Transportes</strong><small>API aguardando documentação e homologação</small></div><span class="pill gray">Não consulta</span></div>
+<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px"><button class="btn secondary" onclick="showPage('dashboard')">Cancelar</button><button class="btn primary" id="saveQuote">Salvar pré-cotação</button></div>
+<p class="footerhint">Esta etapa registra os dados e o cálculo logístico. Não gera preço nem prazo sem resposta válida da transportadora.</p>
+</div>
+</section>
+<section class="page" id="history">
+<div class="pagehead"><div><div class="eyebrow">Registros</div><h1>Histórico de cotações</h1><p>Pré-cotações salvas neste navegador.</p></div><button class="btn primary" onclick="showPage('quote')">＋ Nova cotação</button></div>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>Protocolo</th><th>Cliente</th><th>Origem → destino</th><th>Peso bruto</th><th>Embalagem</th><th>Status</th><th>Data</th></tr></thead><tbody id="historyBody"><tr><td colspan="7" class="empty">Nenhum registro.</td></tr></tbody></table></div></div>
+</section>
+<section class="page" id="carriers">
+<div class="pagehead"><div><div class="eyebrow">Configurações</div><h1>Transportadoras</h1><p>Cadastro inicial e situação das integrações.</p></div></div>
+<div class="notice"><strong>Segurança das integrações</strong>Tokens e senhas deverão ser armazenados como variáveis secretas no servidor. Nunca os coloque no navegador, neste formulário ou no GitHub.</div>
+<div class="grid cols">
+<div class="card"><div class="cardhead"><h2>Camilo dos Santos</h2><span class="pill gray">Pendente</span></div><p class="muted">API informada pela equipe.</p><div class="resultline"><span>Documentação técnica</span><b>Aguardando</b></div><div class="resultline"><span>Autenticação validada</span><b>Não</b></div><div class="resultline"><span>Homologação</span><b>Não iniciada</b></div><div class="resultline"><span>Modalidades atendidas</span><b>A confirmar</b></div></div>
+<div class="card"><div class="cardhead"><h2>União Transportes</h2><span class="pill gray">Pendente</span></div><p class="muted">API informada pela equipe.</p><div class="resultline"><span>Documentação técnica</span><b>Aguardando</b></div><div class="resultline"><span>Autenticação validada</span><b>Não</b></div><div class="resultline"><span>Homologação</span><b>Não iniciada</b></div><div class="resultline"><span>Modalidades atendidas</span><b>A confirmar</b></div></div>
+</div>
+</section>
+<section class="page" id="audit">
+<div class="pagehead"><div><div class="eyebrow">Conferência financeira</div><h1>Auditoria de CT-e</h1><p>Área preparada para recebimento e conciliação dos documentos fiscais.</p></div></div>
+<div class="notice"><strong>Importação ainda não conectada</strong>O recebimento automático por e-mail e a leitura de XML serão implementados após definirmos a caixa postal e o método de integração.</div>
+<div class="card"><div class="upload"><div style="font-size:28px">▤</div><h3>Importação de XML de CT-e</h3><p class="muted">O envio de arquivos será habilitado na próxima etapa, com validação fiscal e controle de duplicidade.</p><span class="pill gray">Em desenvolvimento</span></div><div class="sectiontitle">Conferências previstas</div><div class="resultline"><span>Valor cotado × valor do CT-e</span><b>Planejado</b></div><div class="resultline"><span>Frete peso, GRIS, ad valorem e pedágio</span><b>Planejado</b></div><div class="resultline"><span>Chave de acesso e prevenção de duplicidade</span><b>Planejado</b></div></div>
+</section>
+<section class="page" id="reports">
+<div class="pagehead"><div><div class="eyebrow">Indicadores</div><h1>Relatórios</h1><p>Indicadores serão preenchidos conforme as cotações e auditorias forem registradas.</p></div></div>
+<div class="card"><div class="empty">Ainda não há dados suficientes para gerar indicadores confiáveis.<br><small>Não exibimos economias ou divergências estimadas sem dados reais.</small></div></div>
+</section>
+</div></main></div><div id="toast" class="toast hidden" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+let records=JSON.parse(localStorage.getItem('be_tms_quotes')||'[]');
+const pages={dashboard:'Visão geral',quote:'Nova cotação',history:'Histórico',carriers:'Transportadoras',audit:'Auditoria de CT-e',reports:'Relatórios'};
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('crumb').textContent=pages[name];$('sidebar').classList.remove('open');if(name==='history')renderHistory();if(name==='dashboard')renderDashboard();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$('menuBtn').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2800)}
+function num(id){return Number($(id).value)||0}
+function calc(){const w=num('weight'),n=Math.max(1,Math.floor(num('packages'))),choice=$('packageType').value;let type='Aguardando peso',tare=0,dim='—',volume=0,units=n,warning='';if(w>0){if(w<=150){if(choice==='small'||choice==='large'){type=choice==='small'?'Caixa pequena':'Caixa grande';const cap=choice==='small'?15:30;units=Math.max(n,Math.ceil(w/cap));if(w/units>cap)warning='A quantidade informada foi ajustada para respeitar o limite por caixa.';dim=choice==='small'?'10 × 20 × 20 cm':'10 × 40 × 40 cm';volume=choice==='small'?.004:.016;}else{type='Caixas separadas (sugestão)';units=Math.max(n,Math.ceil(w/30));dim='A definir por volume';volume=null;warning='Escolha entre caixa pequena e grande após conferir as dimensões dos itens.'}}else if(w<=500){type='Palete pequeno';tare=15;dim='70 × 70 × 70 cm';volume=.343;if(w<151)warning='Peso na faixa de transição: confirmar regra operacional.'}else if(w<=800){type='Caixote grande';tare=30;dim='70 × 70 × 100 cm';volume=.49}else{type='Acima do limite cadastrado';warning='Acima de 800 kg: exige regra para múltiplas embalagens ou análise manual.'}if(choice==='pallet'&&w<=500){type='Palete pequeno';tare=15;dim='70 × 70 × 70 cm';volume=.343}if(choice==='crate'&&w<=800){type='Caixote grande';tare=30;dim='70 × 70 × 100 cm';volume=.49}}
+const gross=w+tare;$('calc').innerHTML=w>0?'<div class="resultline"><span>Embalagem sugerida</span><b>'+type+'</b></div><div class="resultline"><span>Quantidade calculada</span><b>'+units+'</b></div><div class="resultline"><span>Dimensões por unidade</span><b>'+dim+'</b></div><div class="resultline"><span>Tara total</span><b>'+tare.toFixed(2)+' kg</b></div><div class="resultline"><span>Peso bruto estimado</span><b>'+gross.toFixed(2)+' kg</b></div><div class="resultline"><span>Cubagem conhecida</span><b>'+(volume===null?'A confirmar':volume===0?'—':(volume*units).toFixed(4)+' m³')+'</b></div>'+(warning?'<p class="footerhint">⚠ '+warning+'</p>':''):'<div class="muted">Informe o peso para calcular a sugestão de embalagem.</div>';return {w,n,type,tare,gross,dim,volume,units,warning}}
+['weight','packages','packageType'].forEach(id=>$(id).addEventListener('input',calc));
+$('saveQuote').addEventListener('click',()=>{const client=$('client').value.trim(),origin=$('origin').value.trim(),destination=$('destination').value.trim(),w=num('weight');if(!client||!origin||!destination||!w){toast('Preencha cliente, CEPs e peso para salvar.');return}const c=calc();if(w>800){toast('Carga acima de 800 kg: encaminhe para análise manual.');return}const item={id:'BE-'+Date.now().toString().slice(-8),client,origin,destination,cargo:$('cargo').value,...c,date:new Date().toLocaleString('pt-BR')};records.unshift(item);localStorage.setItem('be_tms_quotes',JSON.stringify(records));toast('Pré-cotação salva com sucesso.');$('client').value='';$('doc').value='';$('origin').value='';$('destination').value='';$('weight').value='';$('description').value='';calc();showPage('history')});
+function renderHistory(){$('historyBody').innerHTML=records.length?records.map(r=>'<tr><td><b>'+r.id+'</b></td><td>'+esc(r.client)+'</td><td>'+esc(r.origin)+' → '+esc(r.destination)+'</td><td>'+r.gross.toFixed(2)+' kg</td><td>'+esc(r.type)+'</td><td><span class="pill">Pré-cotação</span></td><td>'+esc(r.date)+'</td></tr>').join(''):'<tr><td colspan="7" class="empty">Nenhum registro.</td></tr>'}
+function renderDashboard(){$('statQuotes').textContent=records.length;$('recent').innerHTML=records.length?'<div class="activity">'+records.slice(0,5).map(r=>'<div class="activityrow"><div><strong>'+esc(r.client)+' · '+esc(r.id)+'</strong><small>'+esc(r.origin)+' → '+esc(r.destination)+'</small></div><b>'+r.gross.toFixed(2)+' kg</b></div>').join('')+'</div>':'<div class="empty">Nenhuma cotação registrada ainda.</div>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderDashboard();calc();
+</script>
+</body></html>
